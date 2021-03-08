@@ -13,7 +13,8 @@ These steps are only necessary if you want to change DDRGuide and submit your ch
 1. Download and install the following software:
   - [Visual Studio Code](https://code.visualstudio.com/) (aka VS Code)
   - [Git](https://git-scm.com/download)
-    - All of the default installer settings are OK, but you can opt out of the Start Menu / Desktop shortcuts, Windows Explorer integration, and file associations if desired.
+    - When prompted to choose a text editor, change the default "Use Vim (the ubiquitous text editor)..." to "Use Visual Studio Code...", or another text editor if you have a preference.
+    - All other default installer settings are OK, but you can opt out of the Start Menu / Desktop shortcuts, Windows Explorer integration, and file associations if desired.
     - Don't choose "Use Git from Git Bash only" when offered, otherwise VS Code won't recognize that Git is installed.
   - [Node](https://nodejs.org/en/download/)
     - Make sure "Automatically install the necessary tools" is checked when offered. This will open a separate install terminal after Node finishes installing.
