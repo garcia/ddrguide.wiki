@@ -20,9 +20,8 @@ These steps are only necessary if you want to change DDRGuide and submit your ch
     - Make sure "Automatically install the necessary tools" is checked when offered. This will open a separate install terminal after Node finishes installing.
 
 2. Type `cmd` into the Start Menu search, then choose "Run as administrator" and issue the following command:
-
 ```
-    npm install --global windows-build-tools
+npm install --global windows-build-tools
 ```
   - Note that installation has not finished until you see "All done!" in the terminal. If it seems stuck, try pressing any key in the terminal window.
 
@@ -31,9 +30,8 @@ These steps are only necessary if you want to change DDRGuide and submit your ch
 4. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository. VS Code should now have the "ddrguide" folder opened.
 
 5. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**; the prompt should end with `ddrguide` if all went well in the previous step. Issue the following command:
-
 ```
-    npm install
+npm install
 ```
   - This will install everything you need to build & run DDRGuide as a local web server on your computer; expect it to take a few minutes.
   - If you get any errors, double-check that the command from Step 2 succeeded, then restart VS Code and try running `npm install` again.
@@ -78,6 +76,35 @@ If you make any changes under the `content/` folder and you want to see them on 
 * restart the `npm run start` command as explained above.
 
 You don't need to do both, as `npm run start` automatically runs the `content-to-json` script.
+
+# Adding a new article
+
+Adding new articles is unfortunately a clumsy process currently. You'll want to create a new `.md` file under `content/articles/`, then:
+
+* add your new article's slug to the `articles` array at the top of `tasks\content-to-json.js`
+* re-run the `content-to-json` script as described above
+* add a new `import` declaration for your article in `src\components\Article\Article.tsx` below the existing ones, like this:
+```diff
+  import decidingWhatToPlay from  '../../content/articles/deciding-what-to-play.json';
+  import homeSetupAndResources from  '../../content/articles/home-setup-and-resources.json';
++ import myCoolNewArticle from '../../content/articles/my-cool-new-article.json';
+```
+* find the `allArticles` array in the same file and add your new import to the end, like this:
+```diff
+- allArticles: ArticleContent[] = [navigatingTheDDRUI, ..., homeSetupAndResources];
++ allArticles: ArticleContent[] = [navigatingTheDDRUI, ..., homeSetupAndResources, myCoolNewArticle];
+```
+
+Article images are stored under `public/images/`. There are two special image files associated with each article:
+
+    public\images\Article - Header - my-cool-new-article.jpg
+    public\images\Article - Thumbnail - my-cool-new-article.jpg
+
+These are the header and thumbnail for your cool new article. They must have that exact filename (but with the real article slug, of course) and must be JPEG images.
+
+For supplementary images, the filenames typically look like `Article - my-cool-new-article - Image Description.jpg`. You can embed them from your article with a special `!`-prefixed link. For example:
+
+    ![Premium Play|/images/Article - navigating-the-ddr-ui - Premium Play.jpg]
 
 # Sending your edits in a pull request
 
