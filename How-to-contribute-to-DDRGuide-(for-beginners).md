@@ -55,6 +55,7 @@ All text formatting is done through [Markdown](https://www.markdownguide.org/bas
   - An article's "slug" can be found at the top of its `.md` file, and your link can replace the dashes `-` with spaces.
 * To link to a glossary entry from an article, put `glossary:` after the opening bracket.
   - This works in reverse too (using `article:` instead), but no glossary entry links to an article currently, so this functionality isn't tested.
+  - Some links use a `song:` prefix that currently takes you to a placeholder page. They're useless for now, but maybe they'll do something in the future.
 * To change the link's displayed text, put the text you want to show before the glossary term or article slug, separated by a `|`.
 * To link to an external website, use the `|` separator as described above and put the URL after the `|`.
 
