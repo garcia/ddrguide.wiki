@@ -40,15 +40,18 @@ In a VS Code terminal, issue the following command:
 
 As long as this command is running successfully, you should be able to view DDRGuide at `http://localhost:3000/` in your web browser. You can stop the local server by typing `Ctrl`-`C` into the terminal, then `Y`+`<Enter>` to confirm. For quick restarting, you can press the `<Up>` key in the terminal to restore the last command, then `<Enter>` to run it again.
 
-# How content is stored in DDRGuide
+# How content is stored
 
 Most of DDRGuide's content is stored under the `content/` folder of the repository. Resources like the glossary are stored in YAML (`.yml`) files, while articles are stored in Markdown (`.md`) files. Both kinds of files can be edited directly through VS Code.
 
 All text formatting is done through [Markdown](https://www.markdownguide.org/basic-syntax/), the same markup language used by Discord. However, DDRGuide parses links differently:
 
-* To link to an article from another article, or a glossary entry from another entry, put the glossary term or article title in `[brackets]`.
-* To link to an article from a glossary entry, or vice-versa, put `glossary:` or `article:` after the opening bracket.
-* To change the link's displayed text, put the text you want to show before the glossary term or article title, separated by a `|`.
+* To link to an article from another article, or a glossary entry from another entry, put the glossary term or article slug in `[brackets]`.
+  - Capitalization doesn't matter.
+  - An article's "slug" can be found at the top of its `.md` file, and your link can replace the dashes `-` with spaces.
+* To link to a glossary entry from an article, put `glossary:` after the opening bracket.
+  - This works in reverse too (using `article:` instead), but no glossary entry links to an article currently, so this functionality isn't tested.
+* To change the link's displayed text, put the text you want to show before the glossary term or article slug, separated by a `|`.
 * To link to an external website, use the `|` separator as described above and put the URL after the `|`.
 
 Take this sentence from the "Deciding what to play" article for example:
@@ -58,6 +61,8 @@ Take this sentence from the "Deciding what to play" article for example:
 This links to the glossary entry for "category", but displays the word "categories" for grammatical clarity. If this sentence appeared in the glossary, the `glossary:` prefix wouldn't be necessary - you could write `[categories|category]` to achieve the same effect.
 
 External link example: `[DDRCommunity.com|http://ddrcommunity.com/]` displays the text "DDRCommunity.com" and links to the URL after the `|`. The URL must start with `http` or `https`, otherwise it won't parse correctly.
+
+You can find more formatting examples by looking through the existing content.
 
 # Editing the content
 
