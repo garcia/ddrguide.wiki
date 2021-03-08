@@ -19,7 +19,7 @@ This guide explains how to set up DDRGuide for local development on a Windows 10
 ```
     npm install --global windows-build-tools
 ```
-
+  - Note that installation has not finished until you see "All done!" in the terminal. If it seems stuck, try pressing any key in the terminal window.
 
 5. Open VS Code and choose "clone repository..." from the Welcome screen. Choose "GitHub" from the dropdown when offered, then allow the GitHub extension to sign in. You may need to click various "Allow" and "Open" buttons along the way.
 
@@ -30,8 +30,7 @@ This guide explains how to set up DDRGuide for local development on a Windows 10
 ```
     npm install
 ```
-
-If you get any errors, double-check that the command from Step 4 succeeded, then restart VS Code and try running `npm install` again.
+  - If you get any errors, double-check that the command from Step 4 succeeded, then restart VS Code and try running `npm install` again.
 
 # Running DDRGuide
 
@@ -58,7 +57,7 @@ Take this sentence from the "Deciding what to play" article for example:
 
 This links to the glossary entry for "category", but displays the word "categories" for grammatical clarity. If this sentence appeared in the glossary, the `glossary:` prefix wouldn't be necessary - you could write `[categories|category]` to achieve the same effect.
 
-    [DDRCommunity.com|http://ddrcommunity.com/]
+External link example: `[DDRCommunity.com|http://ddrcommunity.com/]` displays the text "DDRCommunity.com" and links to the URL after the `|`.
 
 # Editing the content
 
