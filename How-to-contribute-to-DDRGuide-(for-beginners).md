@@ -35,7 +35,7 @@ These steps are only necessary if you want to change DDRGuide and submit your ch
     npm install
 ```
   - This will install everything you need to build & run DDRGuide as a local web server on your computer; expect it to take a few minutes.
-  - If you get any errors, double-check that the command from Step 4 succeeded, then restart VS Code and try running `npm install` again.
+  - If you get any errors, double-check that the command from Step 2 succeeded, then restart VS Code and try running `npm install` again.
 
 # Running DDRGuide
 
