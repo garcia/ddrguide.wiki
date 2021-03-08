@@ -23,13 +23,14 @@ This guide explains how to set up DDRGuide for local development on a Windows 10
 
 5. Open VS Code and choose "clone repository..." from the Welcome screen. Choose "GitHub" from the dropdown when offered, then allow the GitHub extension to sign in. You may need to click various "Allow" and "Open" buttons along the way.
 
-6. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository.
+6. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository. VS Code should now have the "ddrguide" folder opened.
 
-7. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**. Issue the following command and wait for it to finish:
+7. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**; the prompt should end with `ddrguide` if all went well in the previous step. Issue the following command:
 
 ```
     npm install
 ```
+  - This will install everything you need to build & run DDRGuide as a local web server on your computer; expect it to take a few minutes.
   - If you get any errors, double-check that the command from Step 4 succeeded, then restart VS Code and try running `npm install` again.
 
 # Running DDRGuide
