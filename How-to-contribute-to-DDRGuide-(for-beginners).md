@@ -1,12 +1,16 @@
 This guide explains how to set up DDRGuide for local development on a Windows 10 machine.
 
-# Setting up your development environment
+# Getting started on GitHub
+
+These steps are only necessary if you want to change DDRGuide and submit your changes for review.
 
 1. Create an account on [GitHub](https://github.com/join). In the following steps, replace "yourname" with the GitHub username you chose.
 
 2. On the [main page for DDRGuide](https://github.com/garcia/ddrguide), press the **Fork** button to create your own copy of the repository. You should be redirected to a new repository labeled "yourname / **ddrguide**".
 
-3. Download and install the following software:
+# Setting up your development environment
+
+1. Download and install the following software:
   - [Visual Studio Code](https://code.visualstudio.com/) (aka VS Code)
   - [Git](https://git-scm.com/download)
     - All of the default installer settings are OK, but you can opt out of the Start Menu / Desktop shortcuts, Windows Explorer integration, and file associations if desired.
@@ -14,18 +18,18 @@ This guide explains how to set up DDRGuide for local development on a Windows 10
   - [Node](https://nodejs.org/en/download/)
     - Make sure "Automatically install the necessary tools" is checked when offered. This will open a separate install terminal after Node finishes installing.
 
-4. Type `cmd` into the Start Menu search, then choose "Run as administrator" and issue the following command:
+2. Type `cmd` into the Start Menu search, then choose "Run as administrator" and issue the following command:
 
 ```
     npm install --global windows-build-tools
 ```
   - Note that installation has not finished until you see "All done!" in the terminal. If it seems stuck, try pressing any key in the terminal window.
 
-5. Open VS Code and choose "clone repository..." from the Welcome screen. Choose "GitHub" from the dropdown when offered, then allow the GitHub extension to sign in. You may need to click various "Allow" and "Open" buttons along the way.
+3. Open VS Code and choose "clone repository..." from the Welcome screen. Choose "GitHub" from the dropdown when offered, then allow the GitHub extension to sign in. You may need to click various "Allow" and "Open" buttons along the way.
 
-6. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository. VS Code should now have the "ddrguide" folder opened.
+4. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository. VS Code should now have the "ddrguide" folder opened.
 
-7. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**; the prompt should end with `ddrguide` if all went well in the previous step. Issue the following command:
+5. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**; the prompt should end with `ddrguide` if all went well in the previous step. Issue the following command:
 
 ```
     npm install
