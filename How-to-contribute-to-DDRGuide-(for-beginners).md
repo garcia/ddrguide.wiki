@@ -108,7 +108,7 @@ For supplementary images, the filenames typically look like `Article - my-cool-n
     ![Premium Play|/images/Article - navigating-the-ddr-ui - Premium Play.jpg]
 
 * The text before the `|` is the image's *alt text* and should provide a succinct description of the image for visually impaired readers.
-* Note that the image path starts with `/images/`, not `/public/images`.
+* Note that the image path starts with `/images/`, not `/public/images/`.
 
 # Sending your edits in a pull request
 
