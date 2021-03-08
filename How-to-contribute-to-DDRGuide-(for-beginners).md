@@ -57,7 +57,7 @@ Take this sentence from the "Deciding what to play" article for example:
 
 This links to the glossary entry for "category", but displays the word "categories" for grammatical clarity. If this sentence appeared in the glossary, the `glossary:` prefix wouldn't be necessary - you could write `[categories|category]` to achieve the same effect.
 
-External link example: `[DDRCommunity.com|http://ddrcommunity.com/]` displays the text "DDRCommunity.com" and links to the URL after the `|`.
+External link example: `[DDRCommunity.com|http://ddrcommunity.com/]` displays the text "DDRCommunity.com" and links to the URL after the `|`. The URL must start with `http` or `https`, otherwise it won't parse correctly.
 
 # Editing the content
 
