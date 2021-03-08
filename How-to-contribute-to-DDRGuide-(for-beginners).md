@@ -112,4 +112,15 @@ For supplementary images, the filenames typically look like `Article - my-cool-n
 
 # Sending your edits in a pull request
 
-For now, refer to [GitHub's documentation](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) for this step.
+Let's say you've made some changes in VS Code to your copy of DDRGuide and you're happy with how it looks.
+
+1. Switch to the Source Control sidebar on the left - it should have a badge indicating how many files you've changed.
+
+2. In the "Message" textbox, write a _commit message_ describing what you've changed, then press Ctrl-Enter to commit your change.
+  - When told "There are no staged files to commit", choose "Always" to always commit all changes.
+  - This step commits your changes to **your computer's copy** of your repository.
+
+3. From the "⋯" menu in the Source Control tab, choose "Push" to upload your changes.
+  - This step publishes your changes to **your repository** that you forked on GitHub.
+
+4. Create a pull request on GitHub. For now, refer to [GitHub's documentation](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) for this step.
