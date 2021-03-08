@@ -1,4 +1,4 @@
-This guide explains how to set up DDRGuide for local development on a Windows 10 machine.
+This guide explains how to set up DDRGuide for local development on a Windows 10 machine, make changes to the site's content, and perform basic Git(Hub) operations.
 
 # Getting started on GitHub
 
