@@ -1,0 +1,74 @@
+This guide explains how to set up DDRGuide for local development on a Windows 10 machine.
+
+# Setting up your development environment
+
+1. Create an account on [GitHub](https://github.com/join). In the following steps, replace "yourname" with the GitHub username you chose.
+
+2. On the [main page for DDRGuide](https://github.com/garcia/ddrguide), press the **Fork** button to create your own copy of the repository. You should be redirected to a new repository labeled "yourname / **ddrguide**".
+
+3. Download and install the following software:
+  - [Visual Studio Code](https://code.visualstudio.com/) (aka VS Code)
+  - [Git](https://git-scm.com/download)
+    - All of the default installer settings are OK, but you can opt out of the Start Menu / Desktop shortcuts, Windows Explorer integration, and file associations if desired.
+    - Don't choose "Use Git from Git Bash only" when offered, otherwise VS Code won't recognize that Git is installed.
+  - [Node](https://nodejs.org/en/download/)
+    - Make sure "Automatically install the necessary tools" is checked when offered. This will open a separate install terminal after Node finishes installing.
+
+4. Type `cmd` into the Start Menu search, then choose "Run as administrator" and issue the following command:
+
+```
+    npm install --global windows-build-tools
+```
+
+
+5. Open VS Code and choose "clone repository..." from the Welcome screen. Choose "GitHub" from the dropdown when offered, then allow the GitHub extension to sign in. You may need to click various "Allow" and "Open" buttons along the way.
+
+6. Once you're back at the "Repository name (type to search)" prompt, choose "yourname/ddrguide" (or search for it if it doesn't automatically appear), then pick any folder to store the repository.
+
+7. Open a new terminal with `Ctrl`-`Shift`-`` ` `` or **Terminal** > **New Terminal**. Issue the following command and wait for it to finish:
+
+```
+    npm install
+```
+
+If you get any errors, double-check that the command from Step 4 succeeded, then restart VS Code and try running `npm install` again.
+
+# Running DDRGuide
+
+In a VS Code terminal, issue the following command:
+
+    npm run start
+
+As long as this command is running successfully, you should be able to view DDRGuide at `http://localhost:3000/` in your web browser. You can stop the local server by typing `Ctrl`-`C` into the terminal, then `Y`+`<Enter>` to confirm. For quick restarting, you can press the `<Up>` key in the terminal to restore the last command, then `<Enter>` to run it again.
+
+# How content is stored in DDRGuide
+
+Most of DDRGuide's content is stored under the `content/` folder of the repository. Resources like the glossary are stored in YAML (`.yml`) files, while articles are stored in Markdown (`.md`) files. Both kinds of files can be edited directly through VS Code.
+
+All text formatting is done through [Markdown](https://www.markdownguide.org/basic-syntax/), the same markup language used by Discord. However, DDRGuide parses links differently:
+
+* To link to an article from another article, or a glossary entry from another entry, put the glossary term or article title in `[brackets]`.
+* To link to an article from a glossary entry, or vice-versa, put `glossary:` or `article:` after the opening bracket.
+* To change the link's displayed text, put the text you want to show before the glossary term or article title, separated by a `|`.
+* To link to an external website, use the `|` separator as described above and put the URL after the `|`.
+
+Take this sentence from the "Deciding what to play" article for example:
+
+    Use different [glossary:categories|category] to narrow down your search for songs to play.
+
+This links to the glossary entry for "category", but displays the word "categories" for grammatical clarity. If this sentence appeared in the glossary, the `glossary:` prefix wouldn't be necessary - you could write `[categories|category]` to achieve the same effect.
+
+    [DDRCommunity.com|http://ddrcommunity.com/]
+
+# Editing the content
+
+If you make any changes under the `content/` folder and you want to see them on your local site, you'll need to _either:_
+
+* execute `npm run content-to-json` in a new VS Code terminal, _or_
+* restart the `npm run start` command as explained above.
+
+You don't need to do both, as `npm run start` automatically runs the `content-to-json` script.
+
+# Sending your edits in a pull request
+
+For now, refer to [GitHub's documentation](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) for this step.
